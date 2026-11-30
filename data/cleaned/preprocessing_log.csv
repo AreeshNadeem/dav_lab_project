@@ -1,0 +1,8 @@
+step,action,rows_affected,reason
+Duplicates,Dropped exact duplicate rows,12,Exact duplicates add no information and bias counts
+Names and labels,Renamed columns with dots to underscores; lowercased/trimmed text labels; replaced dots in labels,41176,Dots break DAX/SDV naming; consistent labels avoid duplicate categories
+Unknown labels,Kept 'unknown' as a separate category in all columns,10698,Non-disclosure is informative; imputing would invent data and distort distributions
+Data types,Converted 11 text columns to category dtype,41176,"Correct types for analysis, Power BI and synthetic generation"
+Outliers,Capped 'campaign' at 6 (upper IQR fence),2406,Rare extreme contact counts distort scale; capping keeps all rows
+Outliers,"Kept outliers in duration, age, pdays, previous and economic indicators",0,Values are genuine/plausible; removing them would lose real information
+Derived attributes,"Added age_group, previously_contacted, duration_min",41176,"Meaningful age bands, previous-contact flag and call length in minutes"
