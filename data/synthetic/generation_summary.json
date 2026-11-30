@@ -1,0 +1,11 @@
+{
+  "method": "Gaussian Copula (SDV 2.2.0)",
+  "seed": 42,
+  "enforce_min_max_values": true,
+  "enforce_rounding": true,
+  "fit_time_seconds": 57.99,
+  "sample_time_seconds": 6.03,
+  "rows_generated": 41176,
+  "columns": 24,
+  "duplicate_of_real_count": 0
+}

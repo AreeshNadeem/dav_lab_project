@@ -1,0 +1,226 @@
+{
+    "tables": {
+        "table": {
+            "columns": {
+                "age": {
+                    "sdtype": "numerical",
+                    "range_is_nullable": false,
+                    "range_min": 17,
+                    "range_max": 98,
+                    "decimal_places": 0
+                },
+                "job": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "housemaid",
+                        "services",
+                        "admin_",
+                        "blue-collar",
+                        "technician",
+                        "retired",
+                        "management",
+                        "unemployed",
+                        "self-employed",
+                        "unknown",
+                        "entrepreneur",
+                        "student"
+                    ],
+                    "high_cardinality": false
+                },
+                "marital": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "married",
+                        "single",
+                        "divorced",
+                        "unknown"
+                    ],
+                    "high_cardinality": false
+                },
+                "education": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "basic_4y",
+                        "high_school",
+                        "basic_6y",
+                        "basic_9y",
+                        "professional_course",
+                        "unknown",
+                        "university_degree",
+                        "illiterate"
+                    ],
+                    "high_cardinality": false
+                },
+                "default": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "no",
+                        "unknown",
+                        "yes"
+                    ],
+                    "high_cardinality": false
+                },
+                "housing": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "no",
+                        "yes",
+                        "unknown"
+                    ],
+                    "high_cardinality": false
+                },
+                "loan": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "no",
+                        "yes",
+                        "unknown"
+                    ],
+                    "high_cardinality": false
+                },
+                "contact": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "telephone",
+                        "cellular"
+                    ],
+                    "high_cardinality": false
+                },
+                "month": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "may",
+                        "jun",
+                        "jul",
+                        "aug",
+                        "oct",
+                        "nov",
+                        "dec",
+                        "mar",
+                        "apr",
+                        "sep"
+                    ],
+                    "high_cardinality": false
+                },
+                "day_of_week": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "mon",
+                        "tue",
+                        "wed",
+                        "thu",
+                        "fri"
+                    ],
+                    "high_cardinality": false
+                },
+                "duration": {
+                    "sdtype": "numerical",
+                    "range_is_nullable": false,
+                    "range_min": 0,
+                    "range_max": 4918,
+                    "decimal_places": 0
+                },
+                "campaign": {
+                    "sdtype": "ordinal",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ],
+                    "high_cardinality": false
+                },
+                "pdays": {
+                    "sdtype": "numerical",
+                    "range_is_nullable": false,
+                    "range_min": 0,
+                    "range_max": 999,
+                    "decimal_places": 0
+                },
+                "previous": {
+                    "sdtype": "ordinal",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                    ],
+                    "high_cardinality": false
+                },
+                "poutcome": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "nonexistent",
+                        "failure",
+                        "success"
+                    ],
+                    "high_cardinality": false
+                },
+                "emp_var_rate": {
+                    "sdtype": "numerical",
+                    "range_is_nullable": false,
+                    "range_min": -3.4,
+                    "range_max": 1.4,
+                    "decimal_places": 1
+                },
+                "cons_price_idx": {
+                    "sdtype": "numerical",
+                    "range_is_nullable": false,
+                    "range_min": 92.201,
+                    "range_max": 94.767,
+                    "decimal_places": 3
+                },
+                "cons_conf_idx": {
+                    "sdtype": "numerical",
+                    "range_is_nullable": false,
+                    "range_min": -50.8,
+                    "range_max": -26.9,
+                    "decimal_places": 1
+                },
+                "euribor3m": {
+                    "sdtype": "numerical",
+                    "range_is_nullable": false,
+                    "range_min": 0.634,
+                    "range_max": 5.045,
+                    "decimal_places": 3
+                },
+                "nr_employed": {
+                    "sdtype": "numerical",
+                    "range_is_nullable": false,
+                    "range_min": 4963.6,
+                    "range_max": 5228.1,
+                    "decimal_places": 1
+                },
+                "y": {
+                    "sdtype": "categorical",
+                    "range_is_nullable": false,
+                    "range_values": [
+                        "no",
+                        "yes"
+                    ],
+                    "high_cardinality": false
+                }
+            }
+        }
+    },
+    "relationships": [],
+    "METADATA_SPEC_VERSION": "V2"
+}
