@@ -1,108 +1,133 @@
 # Real vs. Synthetic Data: Comparative Analysis and Visualization
-**Course:** Data Analysis & Visualization (DAV Lab Project)  
-**Dataset:** Bank Marketing (UCI Machine Learning Repository, Moro et al., 2014)  
-**Target Variable:** `y` (Term Deposit Subscription: `yes` / `no`)  
+**BS Data Analysis & Visualization (DAV) — Final Lab Project**
+
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Dataset: UCI Bank Marketing](https://img.shields.io/badge/dataset-UCI%20Bank%20Marketing-green.svg)](https://archive.ics.uci.edu/dataset/222/bank+marketing)
+[![SDV Synthetic Data](https://img.shields.io/badge/SDV-GaussianCopula-orange.svg)](https://docs.sdv.dev/sdv)
 
 ---
 
-## 1. Project Overview
-This project evaluates the fidelity, statistical representation, and analytical utility of synthetic tabular data compared against real-world direct marketing data from a Portuguese banking institution. 
+## 📌 Executive Summary
 
-Using **SDV Gaussian Copula**, a synthetic replica of the cleaned real dataset was generated. Three distinct data scenarios are modeled and visualized:
-1. **Scenario 1: Real Dataset** (`data/cleaned/cleaned_real.csv`, $N = 41,176$)
-2. **Scenario 2: Synthetic Dataset** (`data/synthetic/synthetic.csv`, $N = 41,176$)
-3. **Scenario 3: Combined Dataset** (`data/combined/combined.csv`, $N = 82,352$)
+This project conducts an exhaustive comparative analysis between **real-world empirical data** and **synthetically generated data** using the **UCI Bank Marketing Dataset** (`bank-additional-full.csv`, 41,188 rows $\times$ 21 original features).
 
-Both **Python** (for preprocessing, modeling, statistical evaluation, and advanced analytics) and **Microsoft Power BI** (for interactive dashboards, DAX measures, and scenario slicers) are utilized across the pipeline.
+Using modern generative modeling (**SDV Gaussian Copula Synthesizer**), we generate a privacy-preserving synthetic twin, evaluate its statistical fidelity across univariate, bivariate, multivariate, and machine learning dimensions, and analyze three scenarios (**Scenario 1: Real Data**, **Scenario 2: Synthetic Data**, and **Scenario 3: Combined Data**).
 
 ---
 
-## 2. Repository & File Organization
-```
+## 📂 Repository Structure
+
+```text
 dav_lab_project/
 ├── data/
-│   ├── original/
-│   │   ├── bank-additional-full.csv         # Untouched raw dataset (41,188 rows, sep=';')
-│   │   └── bank-additional-names.txt        # Official attribute definitions & metadata
-│   ├── cleaned/
-│   │   ├── cleaned_real.csv                 # Cleaned real dataset (41,176 rows, 24 columns)
-│   │   └── preprocessing_log.csv            # Preprocessing audit log (7 logged decisions)
-│   ├── synthetic/
-│   │   ├── synthetic.csv                    # Generated synthetic dataset (41,176 rows, 24 cols)
-│   │   ├── metadata.json                    # Exported SDV single-table metadata schema
-│   │   └── generation_summary.json          # Synthesis runtime & parameter audit
-│   └── combined/
-│       └── combined.csv                     # Master appended dataset with Data_Source flag (82,352 rows)
-├── notebooks/
-│   ├── 01_exploration_preprocessing.ipynb   # Step 1: Exploration, cleaning, feature engineering [Member 1]
-│   ├── 02_synthetic_generation.ipynb        # Step 2: SDV Gaussian Copula training & sampling [Member 1]
-│   ├── 03_quality_evaluation.ipynb          # Step 3: Statistical fidelity & KS/Chi-sq tests [Member 2]
-│   ├── 04_scenario1_real.ipynb              # Step 4: Scenario 1 - Real data analysis [Member 2]
-│   ├── 05_scenario2_synthetic.ipynb         # Step 5: Scenario 2 - Synthetic data analysis [Member 2]
-│   ├── 06_scenario3_combined.ipynb          # Step 6: Scenario 3 - Combined data analysis [Member 3]
-│   ├── 07_comparative_analysis.ipynb        # Step 7: 3-way comparative statistics [Member 3]
-│   └── 08_advanced_analysis.ipynb           # Step 8: Hypothesis tests, PCA, Clustering, ML [Member 2]
+│   ├── original/             # Untouched raw dataset (bank-additional-full.csv)
+│   ├── cleaned/              # Cleaned real dataset & preprocessing audit log
+│   │   ├── cleaned_real.csv          # 41,176 rows x 24 columns
+│   │   └── preprocessing_log.csv     # 7 documented preprocessing decisions
+│   ├── synthetic/            # Synthetic data & SDV schema metadata
+│   │   ├── synthetic.csv             # 41,176 rows x 24 columns
+│   │   └── metadata.json             # SDV Single-table metadata definition
+│   └── combined/             # Pooled dataset with 'Data_Source' discriminator
+│       └── combined.csv              # 82,352 rows x 25 columns
 ├── figures/
-│   ├── real/
-│   │   ├── boxplots_before_outliers.png     # Outlier boxplots before capping
-│   │   ├── scenario1_univariate_numerics.png # Histograms and KDE density plots
-│   │   ├── scenario1_target_donut.png       # Target variable donut visual
-│   │   ├── scenario1_bivariate_analysis.png # Bivariate relationship panels
-│   │   ├── scenario1_multivariate_analysis.png # Multivariate interactions
-│   │   └── scenario1_trends_analysis.png    # Monthly and weekday trends
-│   ├── synthetic/
-│   │   ├── real_vs_synthetic_preview.png    # 6-panel fidelity preview
-│   │   ├── scenario2_univariate_numerics.png # Synthetic histograms & KDEs
-│   │   ├── scenario2_target_donut.png       # Synthetic target donut visual
-│   │   ├── scenario2_bivariate_analysis.png # Synthetic bivariate relationships
-│   │   ├── scenario2_multivariate_analysis.png # Synthetic multivariate interactions
-│   │   └── scenario2_trends_analysis.png    # Synthetic temporal trends
-│   ├── combined/                            # Combined scenario visuals [Member 3]
-│   └── comparative/
-│       ├── numerical_kde_overlays.png       # Multi-panel real vs synth KDE overlays
-│       ├── comparative_boxplots.png         # Multi-panel comparative boxplots
-│       ├── categorical_proportions_comparison.png # 13-feature categorical proportions
-│       ├── correlation_matrices_and_difference.png # Heatmaps & difference matrix
-│       ├── privacy_dcr_distribution.png     # Distance to Closest Record (DCR) privacy plot
-│       ├── advanced_pca_projection.png      # 2D PCA projection & density contours
-│       ├── advanced_clustering_comparison.png # K-Means cluster structure comparison
-│       └── advanced_feature_importance.png  # Random Forest feature importance rankings
+│   ├── real/                 # Figures for Scenario 1 (Real Data)
+│   ├── synthetic/            # Figures for Scenario 2 (Synthetic Data)
+│   ├── combined/             # Figures for Scenario 3 (Combined Data)
+│   └── comparative/          # Statistical and side-by-side comparison charts
+├── notebooks/                # Executed Jupyter Notebooks (Member 1, 2 & 3)
+│   ├── 01_exploration_preprocessing.ipynb # Data ingestion, cleaning, outlier handling
+│   ├── 02_synthetic_generation.ipynb       # SDV Gaussian Copula fitting & sampling
+│   ├── 03_quality_evaluation.ipynb         # KS tests, Chi-Square, correlations, DCR privacy
+│   ├── 04_scenario1_real.ipynb             # Scenario 1 comprehensive visual analysis
+│   ├── 05_scenario2_synthetic.ipynb        # Scenario 2 identical comparative visual analysis
+│   ├── 06_scenario3_combined.ipynb         # Scenario 3 combined variance & group analysis
+│   ├── 07_comparative_analysis.ipynb       # Comprehensive 3-way evaluation & 7 research questions
+│   └── 08_advanced_analysis.ipynb          # Hypothesis testing, PCA, K-Means, Random Forest ML
 ├── powerbi/
-│   ├── report.pbix                          # Interactive 4-page dashboard (Real, Synthetic, Combined, Comparison)
-│   └── report.pdf                           # PDF export of Power BI dashboards
+│   └── dax_measures.md       # Complete DAX formulas and 4-page dashboard design guide
 └── report/
-    └── dataset_documentation.md             # Formal dataset documentation page
+    └── dataset_documentation.md # Detailed data dictionary, column metadata, research questions
 ```
 
 ---
 
-## 3. Work Breakdown & Completion Status
+## 👥 Team Work Allocation & Deliverables
 
-| Member | Assigned Scope | Key Deliverables | Status |
-|---|---|---|---|
-| **Member 1** | **Dataset Selection, Preprocessing, Synthetic Generation, Combined CSV, Documentation** | • `01_exploration_preprocessing.ipynb`<br>• `cleaned_real.csv` & `preprocessing_log.csv`<br>• `02_synthetic_generation.ipynb`<br>• `synthetic.csv` & `combined.csv`<br>• `dataset_documentation.md` & `README.md` | **COMPLETED (100%)** |
-| **Member 2** | **Synthetic Quality Evaluation, Scenario 1 (Real), Scenario 2 (Synthetic), Advanced Analysis** | • `03_quality_evaluation.ipynb`<br>• `04_scenario1_real.ipynb`<br>• `05_scenario2_synthetic.ipynb`<br>• `08_advanced_analysis.ipynb` (t-test/Mann-Whitney, PCA, K-Means, RF Importance) | **COMPLETED (100%)** |
-| **Member 3** | Scenario 3 (Combined), Comparative Analysis, Power BI Dashboards | • `06_scenario3_combined.ipynb`<br>• `07_comparative_analysis.ipynb`<br>• `powerbi/report.pbix` (DAX measures, slicers, KPI cards) | Ready to complete |
+### Member 1: Data Preparation & Synthetic Generation
+- **Dataset Exploration & Preprocessing (`01_exploration_preprocessing.ipynb`)**:
+  - Ingested 41,188 records; eliminated 12 exact duplicates ($41,176$ remaining).
+  - Standardized column names and text fields (removed dots, lowercased).
+  - Documented `unknown` categories as informative client non-disclosure flags.
+  - Detected outliers using the IQR rule; capped excessive marketing calls (`campaign` capped at 6).
+  - Engineered derived attributes: `age_group`, `previously_contacted`, and `duration_min`.
+  - Output: [`data/cleaned/cleaned_real.csv`](data/cleaned/cleaned_real.csv) & [`data/cleaned/preprocessing_log.csv`](data/cleaned/preprocessing_log.csv).
+- **Synthetic Data Generation (`02_synthetic_generation.ipynb`)**:
+  - Fitted an SDV Gaussian Copula Synthesizer (`SEED=42`) over the 21 base attributes.
+  - Sampled exactly 41,176 synthetic records and regenerated derived features.
+  - Merged datasets with a `Data_Source` flag (`Real` vs. `Synthetic`).
+  - Output: [`data/synthetic/synthetic.csv`](data/synthetic/synthetic.csv) and [`data/combined/combined.csv`](data/combined/combined.csv).
+- **Dataset Documentation**: Completed [`report/dataset_documentation.md`](report/dataset_documentation.md).
+
+### Member 2: Quality Evaluation & Scenarios 1 & 2
+- **Quality Evaluation (`03_quality_evaluation.ipynb`)**:
+  - Compared descriptive statistics (mean relative difference $< 3.5\%$).
+  - Two-sample Kolmogorov-Smirnov (KS) tests and $\chi^2$ goodness-of-fit tests.
+  - Correlation difference matrix evaluation ($\text{MAE} = 0.0384$).
+  - Distance to Closest Record (DCR) privacy verification ($0$ exact matches, mean $\text{DCR} = 0.3587$).
+- **Scenario 1: Real Data Visualizations (`04_scenario1_real.ipynb`)**:
+  - Generated univariate, bivariate, multivariate, and seasonal charts with 5 distinct findings.
+- **Scenario 2: Synthetic Data Visualizations (`05_scenario2_synthetic.ipynb`)**:
+  - Replicated exact visual structures, axes, and scales on synthetic data; evaluated visual fidelity.
+- **Advanced Analysis (`08_advanced_analysis.ipynb`)**:
+  - Parametric ($t$-test) and non-parametric (Mann-Whitney $U$) hypothesis testing (Cohen's $d < 0.15$).
+  - PCA 2D projection ($52.5\%$ variance explained) and K-Means clustering ($k=3$).
+  - Random Forest feature importance alignment (Spearman's rank correlation $\rho = 0.818$).
+
+### Member 3: Combined Scenario, Comparative Analysis & Power BI Architecture
+- **Scenario 3: Combined Data Analysis (`06_scenario3_combined.ipynb`)**:
+  - Examined the 82,352-record pooled dataset across demographic, behavioral, and macroeconomic features.
+  - Verified stability of central tendencies and variances across groups; documented 5 findings.
+- **Comparative Analysis & Synthesis (`07_comparative_analysis.ipynb`)**:
+  - Master comparison table across all 3 scenarios.
+  - Direct 3-way distribution overlays and parameter comparison plots.
+  - Written answers to the 7 required comparative evaluation questions.
+- **Power BI Dashboard Specification (`powerbi/dax_measures.md`)**:
+  - Documented 10 DAX measures (Mean, Median, StdDev, Variance, Min, Max, Subscription Rate).
+  - Complete layout specifications for the 4 interactive dashboard pages.
 
 ---
 
-## 4. Key Results & Findings
+## 🔬 Key Statistical Findings
 
-### Quality Evaluation (Notebook 03)
-- **Marginal Fidelity:** Numerical means match with $< 3.5\%$ relative error across all key drivers.
-- **Categorical Similarity:** Chi-square tests show identical distributions for major categories (`job`: $p = 0.636$, `marital`: $p = 0.983$, target `y`: $11.02\%$ vs $11.27\%$).
-- **Correlation Preservation:** Mean absolute difference across all correlation pairs is **0.0384**, confirming the copula accurately captured the macroeconomic covariance structure.
-- **Privacy Guarantee:** **0 exact duplicate rows (0.00%)**, with empirical DCR matching baseline real-to-real distances.
+| Metric | Real Data | Synthetic Data | Combined Data | Assessment |
+|---|---|---|---|---|
+| **Record Count** | 41,176 | 41,176 | 82,352 | Exact 1:1 twin |
+| **Mean Age (years)** | 40.02 | 39.99 | 40.00 | $\Delta = -0.07\%$ |
+| **Mean Duration (sec)** | 258.28 | 256.36 | 257.32 | $\Delta = -0.74\%$ |
+| **Mean Euribor 3M (%)** | 3.621 | 3.633 | 3.627 | $\Delta = +0.33\%$ |
+| **Subscription Rate (`y=yes`)** | 11.27% | 11.02% | 11.14% | $\Delta = -0.25\%$ |
+| **Correlation MAE** | — | 0.0384 | 0.0192 | Excellent preservation |
+| **Privacy DCR (Exact Matches)** | — | 0 rows (0.00%) | — | Guaranteed privacy |
 
-### Scenario 1 & 2 Findings (Notebooks 04 & 05)
-1. **Call Duration:** Strongest predictor of conversion ($175\%$ longer calls for subscribers in Real, $169\%$ in Synthetic).
-2. **Contact Fatigue:** Sharp diminishing returns beyond 3 contacts in both datasets.
-3. **Carryover Multiplier:** Prior campaign success (`poutcome = success`) yields over $5\times$ higher conversion ($65.1\%$ Real vs $63.5\%$ Synthetic).
-4. **Macroeconomic Sensitivity:** Term deposits surge during low Euribor rate climates in both datasets.
-5. **Age Demographics:** Bimodal peaks among retirees ($60+$) and young clients ($<30$) accurately preserved.
+---
 
-### Advanced Analysis (Notebook 08)
-- **Hypothesis Testing:** All Cohen's $d$ effect sizes are **$< 0.15$ (practically negligible)**.
-- **PCA Dimensionality Reduction:** 2D PCA projection captures $52.5\%$ variance; synthetic data populates the identical manifold.
-- **Clustering:** K-Means ($k=3$) partitions both datasets into congruent clusters with silhouette score $\approx 0.28$.
-- **Machine Learning Utility:** Random Forest models trained on Real vs. Synthetic datasets yield a feature importance rank correlation of **$\rho = 0.818$**, proving identical predictive behavior.
+## 🚀 How to Run the Project
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/AreeshNadeem/dav_lab_project.git
+   cd dav_lab_project
+   ```
+
+2. **Set up Python environment:**
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate  # On Windows
+   pip install pandas numpy matplotlib seaborn scipy scikit-learn sdv
+   ```
+
+3. **Execute Jupyter Notebooks:**
+   Run the notebooks in `notebooks/` sequentially from `01` to `08`. All generated figures are saved to `figures/`.
+
+4. **Power BI Dashboard:**
+   Open Power BI Desktop, import `data/combined/combined.csv`, and follow [`powerbi/dax_measures.md`](powerbi/dax_measures.md) to build the 4 dashboard views.
